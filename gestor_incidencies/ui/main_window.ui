@@ -1,503 +1,464 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="UTF-8"?>
 <ui version="4.0">
-  <class>MainWindow</class>
-  <widget class="QMainWindow" name="MainWindow">
-    <property name="geometry">
-      <rect>
-        <x>0</x>
-        <y>0</y>
-        <width>1200</width>
-        <height>830</height>
-      </rect>
+ <class>MainWindow</class>
+ <widget class="QMainWindow" name="MainWindow">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>1200</width>
+    <height>830</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>Gestor de incidencias</string>
+  </property>
+  <widget class="QWidget" name="centralwidget">
+   <layout class="QVBoxLayout" name="mainLayout">
+    <property name="spacing">
+     <number>0</number>
     </property>
-    <property name="windowTitle">
-      <string>Gestor de incidencias</string>
+    <property name="leftMargin">
+     <number>10</number>
     </property>
-    <widget class="QWidget" name="centralwidget">
-      <layout class="QVBoxLayout" name="mainLayout">
+    <property name="topMargin">
+     <number>10</number>
+    </property>
+    <property name="rightMargin">
+     <number>10</number>
+    </property>
+    <property name="bottomMargin">
+     <number>10</number>
+    </property>
+    <item>
+     <layout class="QHBoxLayout" name="headerLayout">
+      <property name="leftMargin">
+       <number>24</number>
+      </property>
+      <property name="rightMargin">
+       <number>24</number>
+      </property>
+      <item>
+       <widget class="QLabel" name="appTitle">
+        <property name="text">
+         <string>G E S T O R   D E   I N C I D E N C I A S</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QPushButton" name="refreshButton">
+        <property name="text">
+         <string>Actualizar</string>
+        </property>
+       </widget>
+      </item>
+     </layout>
+    </item>
+    <item>
+     <layout class="QHBoxLayout" name="sectionLayout">
+      <property name="leftMargin">
+       <number>24</number>
+      </property>
+      <property name="rightMargin">
+       <number>24</number>
+      </property>
+      <item>
+       <widget class="QLabel" name="sectionTitle">
+        <property name="text">
+         <string>Incidencias</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QPushButton" name="newIncidentButton">
+        <property name="text">
+         <string>+ Nueva incidencia</string>
+        </property>
+       </widget>
+      </item>
+     </layout>
+    </item>
+    <item>
+     <layout class="QGridLayout" name="filterLayout">
+      <property name="leftMargin">
+       <number>24</number>
+      </property>
+      <property name="topMargin">
+       <number>16</number>
+      </property>
+      <property name="rightMargin">
+       <number>24</number>
+      </property>
+      <property name="bottomMargin">
+       <number>16</number>
+      </property>
+      <property name="horizontalSpacing">
+       <number>14</number>
+      </property>
+      <property name="verticalSpacing">
+       <number>12</number>
+      </property>
+      <item row="0" column="0">
+       <widget class="QLabel" name="searchLabel">
+        <property name="font">
+         <font>
+          <bold>true</bold>
+         </font>
+        </property>
+        <property name="text">
+         <string>Buscar</string>
+        </property>
+       </widget>
+      </item>
+      <item row="0" column="1">
+       <widget class="QLineEdit" name="searchEdit">
+        <property name="placeholderText">
+         <string/>
+        </property>
+       </widget>
+      </item>
+      <item row="0" column="2">
+       <widget class="QLabel" name="statusLabel">
+        <property name="font">
+         <font>
+          <bold>true</bold>
+         </font>
+        </property>
+        <property name="text">
+         <string>Estado</string>
+        </property>
+       </widget>
+      </item>
+      <item row="0" column="3">
+       <widget class="QComboBox" name="statusCombo">
+        <item>
+         <property name="text">
+          <string>Todos</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>Abierta</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>En curso</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>Cerrada</string>
+         </property>
+        </item>
+       </widget>
+      </item>
+      <item row="1" column="0">
+       <widget class="QLabel" name="priorityLabel">
+        <property name="font">
+         <font>
+          <bold>true</bold>
+         </font>
+        </property>
+        <property name="text">
+         <string>Prioridad</string>
+        </property>
+       </widget>
+      </item>
+      <item row="1" column="1">
+       <widget class="QComboBox" name="priorityCombo">
+        <item>
+         <property name="text">
+          <string>Todas</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>Alta</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>Media</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>Baja</string>
+         </property>
+        </item>
+       </widget>
+      </item>
+      <item row="1" column="2" colspan="2" alignment="Qt::AlignmentFlag::AlignRight">
+       <widget class="QPushButton" name="clearButton">
+        <property name="text">
+         <string>Limpiar</string>
+        </property>
+       </widget>
+      </item>
+     </layout>
+    </item>
+    <item>
+     <layout class="QHBoxLayout" name="contentLayout">
+      <property name="spacing">
+       <number>0</number>
+      </property>
+      <item>
+       <layout class="QVBoxLayout" name="listPanel">
         <property name="spacing">
-          <number>0</number>
+         <number>0</number>
+        </property>
+        <item>
+         <widget class="QLabel" name="listHeader">
+          <property name="text">
+           <string>  L I S T A</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QTableWidget" name="incidentTable">
+          <property name="editTriggers">
+           <set>QAbstractItemView::EditTrigger::NoEditTriggers</set>
+          </property>
+          <property name="alternatingRowColors">
+           <bool>true</bool>
+          </property>
+          <property name="selectionBehavior">
+           <enum>QAbstractItemView::SelectionBehavior::SelectRows</enum>
+          </property>
+          <property name="rowCount">
+           <number>3</number>
+          </property>
+          <property name="columnCount">
+           <number>3</number>
+          </property>
+          <row>
+           <property name="text">
+            <string/>
+           </property>
+          </row>
+          <row>
+           <property name="text">
+            <string/>
+           </property>
+          </row>
+          <row>
+           <property name="text">
+            <string/>
+           </property>
+          </row>
+          <column>
+           <property name="text">
+            <string>ID</string>
+           </property>
+          </column>
+          <column>
+           <property name="text">
+            <string>TÍTULO</string>
+           </property>
+          </column>
+          <column>
+           <property name="text">
+            <string>ESTADO</string>
+           </property>
+          </column>
+          <item row="0" column="0">
+           <property name="text">
+            <string>INC-0001</string>
+           </property>
+          </item>
+          <item row="0" column="1">
+           <property name="text">
+            <string>Error al iniciar sesión</string>
+           </property>
+          </item>
+          <item row="0" column="2">
+           <property name="text">
+            <string>□ Abierta</string>
+           </property>
+          </item>
+          <item row="1" column="0">
+           <property name="text">
+            <string>INC-0002</string>
+           </property>
+          </item>
+          <item row="1" column="1">
+           <property name="text">
+            <string>La tabla no conserva el filtro</string>
+           </property>
+          </item>
+          <item row="1" column="2">
+           <property name="text">
+            <string>🟨 En curso</string>
+           </property>
+          </item>
+          <item row="2" column="0">
+           <property name="text">
+            <string>INC-0003</string>
+           </property>
+          </item>
+          <item row="2" column="1">
+           <property name="text">
+            <string>Falta confirmación al eliminar</string>
+           </property>
+          </item>
+          <item row="2" column="2">
+           <property name="text">
+            <string>■ Cerrada</string>
+           </property>
+          </item>
+         </widget>
+        </item>
+       </layout>
+      </item>
+      <item>
+       <layout class="QVBoxLayout" name="summaryPanel">
+        <property name="spacing">
+         <number>12</number>
         </property>
         <property name="leftMargin">
-          <number>10</number>
+         <number>24</number>
         </property>
         <property name="topMargin">
-          <number>10</number>
+         <number>0</number>
         </property>
         <property name="rightMargin">
-          <number>10</number>
+         <number>24</number>
         </property>
         <property name="bottomMargin">
-          <number>10</number>
+         <number>20</number>
         </property>
         <item>
-          <layout class="QHBoxLayout" name="headerLayout">
-            <property name="leftMargin">
-              <number>24</number>
-            </property>
-            <property name="rightMargin">
-              <number>24</number>
-            </property>
-            <item>
-              <widget class="QLabel" name="appTitle">
-                <property name="text">
-                  <string>G E S T O R   D E   I N C I D E N C I A S</string>
-                </property>
-              </widget>
-            </item>
-            <item>
-              <spacer name="headerSpacer">
-                <property name="orientation">
-                  <enum>Qt::Horizontal</enum>
-                </property>
-                <property name="sizeHint" stdset="0">
-                  <size>
-                    <width>40</width>
-                    <height>20</height>
-                  </size>
-                </property>
-              </spacer>
-            </item>
-            <item>
-              <widget class="QPushButton" name="refreshButton">
-                <property name="text">
-                  <string>Actualizar</string>
-                </property>
-              </widget>
-            </item>
-          </layout>
+         <widget class="QLabel" name="summaryHeader">
+          <property name="text">
+           <string>R E S U M E N   S E L E C C I O N A D O</string>
+          </property>
+         </widget>
         </item>
         <item>
-          <layout class="QHBoxLayout" name="sectionLayout">
-            <property name="leftMargin">
-              <number>24</number>
-            </property>
-            <property name="rightMargin">
-              <number>24</number>
-            </property>
-            <item>
-              <widget class="QLabel" name="sectionTitle">
-                <property name="text">
-                  <string>Incidencias</string>
-                </property>
-              </widget>
-            </item>
-            <item>
-              <spacer name="sectionSpacer">
-                <property name="orientation">
-                  <enum>Qt::Horizontal</enum>
-                </property>
-                <property name="sizeHint" stdset="0">
-                  <size>
-                    <width>40</width>
-                    <height>20</height>
-                  </size>
-                </property>
-              </spacer>
-            </item>
-            <item>
-              <widget class="QPushButton" name="newIncidentButton">
-                <property name="text">
-                  <string>+ Nueva incidencia</string>
-                </property>
-              </widget>
-            </item>
-          </layout>
+         <widget class="QLabel" name="incidentId">
+          <property name="text">
+           <string>INC-0001</string>
+          </property>
+         </widget>
         </item>
         <item>
-          <layout class="QGridLayout" name="filterLayout">
-            <property name="leftMargin">
-              <number>24</number>
-            </property>
-            <property name="topMargin">
-              <number>16</number>
-            </property>
-            <property name="rightMargin">
-              <number>24</number>
-            </property>
-            <property name="bottomMargin">
-              <number>16</number>
-            </property>
-            <property name="horizontalSpacing">
-              <number>14</number>
-            </property>
-            <property name="verticalSpacing">
-              <number>12</number>
-            </property>
-            <item row="0" column="0">
-              <widget class="QLabel" name="searchLabel">
-                <property name="text">
-                  <string>Buscar</string>
-                </property>
-                <property name="font">
-                  <font>
-                    <bold>true</bold>
-                  </font>
-                </property>
-              </widget>
-            </item>
-            <item row="0" column="1">
-              <widget class="QLineEdit" name="searchEdit">
-                <property name="placeholderText">
-                  <string />
-                </property>
-              </widget>
-            </item>
-            <item row="0" column="2">
-              <widget class="QLabel" name="statusLabel">
-                <property name="text">
-                  <string>Estado</string>
-                </property>
-                <property name="font">
-                  <font>
-                    <bold>true</bold>
-                  </font>
-                </property>
-              </widget>
-            </item>
-            <item row="0" column="3">
-              <widget class="QComboBox" name="statusCombo">
-                <item>
-                  <property name="text">
-                    <string>Todos</string>
-                  </property>
-                </item>
-                <item>
-                  <property name="text">
-                    <string>Abierta</string>
-                  </property>
-                </item>
-                <item>
-                  <property name="text">
-                    <string>En curso</string>
-                  </property>
-                </item>
-                <item>
-                  <property name="text">
-                    <string>Cerrada</string>
-                  </property>
-                </item>
-              </widget>
-            </item>
-            <item row="1" column="0">
-              <widget class="QLabel" name="priorityLabel">
-                <property name="text">
-                  <string>Prioridad</string>
-                </property>
-                <property name="font">
-                  <font>
-                    <bold>true</bold>
-                  </font>
-                </property>
-              </widget>
-            </item>
-            <item row="1" column="1">
-              <widget class="QComboBox" name="priorityCombo">
-                <item>
-                  <property name="text">
-                    <string>Todas</string>
-                  </property>
-                </item>
-                <item>
-                  <property name="text">
-                    <string>Alta</string>
-                  </property>
-                </item>
-                <item>
-                  <property name="text">
-                    <string>Media</string>
-                  </property>
-                </item>
-                <item>
-                  <property name="text">
-                    <string>Baja</string>
-                  </property>
-                </item>
-              </widget>
-            </item>
-            <item row="1" column="2" colspan="2" alignment="Qt::AlignRight">
-              <widget class="QPushButton" name="clearButton">
-                <property name="text">
-                  <string>Limpiar</string>
-                </property>
-              </widget>
-            </item>
-          </layout>
+         <widget class="QLabel" name="incidentTitle">
+          <property name="text">
+           <string>Error al iniciar sesión</string>
+          </property>
+         </widget>
         </item>
         <item>
-          <layout class="QHBoxLayout" name="contentLayout">
-            <property name="spacing">
-              <number>0</number>
-            </property>
-            <item>
-              <layout class="QVBoxLayout" name="listPanel">
-                <property name="spacing">
-                  <number>0</number>
-                </property>
-                <item>
-                  <widget class="QLabel" name="listHeader">
-                    <property name="text">
-                      <string>  L I S T A</string>
-                    </property>
-                  </widget>
-                </item>
-                <item>
-                  <widget class="QTableWidget" name="incidentTable">
-                    <property name="alternatingRowColors">
-                      <bool>true</bool>
-                    </property>
-                    <property name="selectionBehavior">
-                      <enum>QAbstractItemView::SelectRows</enum>
-                    </property>
-                    <property name="editTriggers">
-                      <set>QAbstractItemView::NoEditTriggers</set>
-                    </property>
-                    <property name="columnCount">
-                      <number>3</number>
-                    </property>
-                    <property name="rowCount">
-                      <number>3</number>
-                    </property>
-                    <column>
-                      <property name="text">
-                        <string>ID</string>
-                      </property>
-                    </column>
-                    <column>
-                      <property name="text">
-                        <string>TÍTULO</string>
-                      </property>
-                    </column>
-                    <column>
-                      <property name="text">
-                        <string>ESTADO</string>
-                      </property>
-                    </column>
-                    <row>
-                      <property name="text">
-                        <string />
-                      </property>
-                    </row>
-                    <row>
-                      <property name="text">
-                        <string />
-                      </property>
-                    </row>
-                    <row>
-                      <property name="text">
-                        <string />
-                      </property>
-                    </row>
-                    <item row="0" column="0">
-                      <property name="text">
-                        <string>INC-0001</string>
-                      </property>
-                    </item>
-                    <item row="0" column="1">
-                      <property name="text">
-                        <string>Error al iniciar sesión</string>
-                      </property>
-                    </item>
-                    <item row="0" column="2">
-                      <property name="text">
-                        <string>□ Abierta</string>
-                      </property>
-                    </item>
-                    <item row="1" column="0">
-                      <property name="text">
-                        <string>INC-0002</string>
-                      </property>
-                    </item>
-                    <item row="1" column="1">
-                      <property name="text">
-                        <string>La tabla no conserva el filtro</string>
-                      </property>
-                    </item>
-                    <item row="1" column="2">
-                      <property name="text">
-                        <string>🟨 En curso</string>
-                      </property>
-                    </item>
-                    <item row="2" column="0">
-                      <property name="text">
-                        <string>INC-0003</string>
-                      </property>
-                    </item>
-                    <item row="2" column="1">
-                      <property name="text">
-                        <string>Falta confirmación al eliminar</string>
-                      </property>
-                    </item>
-                    <item row="2" column="2">
-                      <property name="text">
-                        <string>■ Cerrada</string>
-                      </property>
-                    </item>
-                  </widget>
-                </item>
-              </layout>
-            </item>
-            <item>
-              <layout class="QVBoxLayout" name="summaryPanel">
-                <property name="spacing">
-                  <number>12</number>
-                </property>
-                <property name="leftMargin">
-                  <number>24</number>
-                </property>
-                <property name="topMargin">
-                  <number>0</number>
-                </property>
-                <property name="rightMargin">
-                  <number>24</number>
-                </property>
-                <property name="bottomMargin">
-                  <number>20</number>
-                </property>
-                <item>
-                  <widget class="QLabel" name="summaryHeader">
-                    <property name="text">
-                      <string>R E S U M E N   S E L E C C I O N A D O</string>
-                    </property>
-                  </widget>
-                </item>
-                <item>
-                  <widget class="QLabel" name="incidentId">
-                    <property name="text">
-                      <string>INC-0001</string>
-                    </property>
-                  </widget>
-                </item>
-                <item>
-                  <widget class="QLabel" name="incidentTitle">
-                    <property name="text">
-                      <string>Error al iniciar sesión</string>
-                    </property>
-                  </widget>
-                </item>
-                <item>
-                  <widget class="QLabel" name="incidentDescription">
-                    <property name="text">
-                      <string>Algunos usuarios no pueden acceder con sus credenciales habituales.</string>
-                    </property>
-                    <property name="wordWrap">
-                      <bool>true</bool>
-                    </property>
-                  </widget>
-                </item>
-                <item>
-                  <spacer name="summarySpacer">
-                    <property name="orientation">
-                      <enum>Qt::Vertical</enum>
-                    </property>
-                    <property name="sizeHint" stdset="0">
-                      <size>
-                        <width>20</width>
-                        <height>30</height>
-                      </size>
-                    </property>
-                  </spacer>
-                </item>
-                <item>
-                  <layout class="QFormLayout" name="detailsLayout">
-                    <item row="0" column="0">
-                      <widget class="QLabel" name="detailStatusLabel">
-                        <property name="text">
-                          <string>Estado:</string>
-                        </property>
-                        <property name="font">
-                          <font>
-                            <bold>true</bold>
-                          </font>
-                        </property>
-                      </widget>
-                    </item>
-                    <item row="0" column="1">
-                      <widget class="QLabel" name="detailStatus">
-                        <property name="text">
-                          <string>Abierta</string>
-                        </property>
-                      </widget>
-                    </item>
-                    <item row="1" column="0">
-                      <widget class="QLabel" name="detailPriorityLabel">
-                        <property name="text">
-                          <string>Prioridad:</string>
-                        </property>
-                        <property name="font">
-                          <font>
-                            <bold>true</bold>
-                          </font>
-                        </property>
-                      </widget>
-                    </item>
-                    <item row="1" column="1">
-                      <widget class="QLabel" name="detailPriority">
-                        <property name="text">
-                          <string>Alta</string>
-                        </property>
-                      </widget>
-                    </item>
-                  </layout>
-                </item>
-                <item>
-                  <widget class="QPushButton" name="viewDetailButton">
-                    <property name="text">
-                      <string>Ver detalle</string>
-                    </property>
-                  </widget>
-                </item>
-                <item>
-                  <layout class="QHBoxLayout" name="actionsLayout">
-                    <item>
-                      <widget class="QPushButton" name="editButton">
-                        <property name="text">
-                          <string>Editar</string>
-                        </property>
-                      </widget>
-                    </item>
-                    <item>
-                      <widget class="QPushButton" name="moreButton">
-                        <property name="text">
-                          <string>Más  ▾</string>
-                        </property>
-                      </widget>
-                    </item>
-                  </layout>
-                </item>
-              </layout>
-            </item>
-          </layout>
+         <widget class="QLabel" name="incidentDescription">
+          <property name="text">
+           <string>Algunos usuarios no pueden acceder con sus credenciales habituales.</string>
+          </property>
+          <property name="wordWrap">
+           <bool>true</bool>
+          </property>
+         </widget>
         </item>
         <item>
-          <layout class="QHBoxLayout" name="footerLayout">
-            <property name="leftMargin">
-              <number>24</number>
+         <layout class="QFormLayout" name="detailsLayout">
+          <item row="0" column="0">
+           <widget class="QLabel" name="detailStatusLabel">
+            <property name="font">
+             <font>
+              <bold>true</bold>
+             </font>
             </property>
-            <property name="topMargin">
-              <number>12</number>
+            <property name="text">
+             <string>Estado:</string>
             </property>
-            <property name="bottomMargin">
-              <number>12</number>
+           </widget>
+          </item>
+          <item row="0" column="1">
+           <widget class="QLabel" name="detailStatus">
+            <property name="text">
+             <string>Abierta</string>
             </property>
-            <item>
-              <widget class="QLabel" name="visibleCount">
-                <property name="text">
-                  <string>3 incidencias visibles</string>
-                </property>
-                <property name="font">
-                  <font>
-                    <bold>true</bold>
-                  </font>
-                </property>
-              </widget>
-            </item>
-          </layout>
+           </widget>
+          </item>
+          <item row="1" column="0">
+           <widget class="QLabel" name="detailPriorityLabel">
+            <property name="font">
+             <font>
+              <bold>true</bold>
+             </font>
+            </property>
+            <property name="text">
+             <string>Prioridad:</string>
+            </property>
+           </widget>
+          </item>
+          <item row="1" column="1">
+           <widget class="QLabel" name="detailPriority">
+            <property name="text">
+             <string>Alta</string>
+            </property>
+           </widget>
+          </item>
+         </layout>
         </item>
-      </layout>
-    </widget>
-    <widget class="QStatusBar" name="statusbar" />
+        <item>
+         <widget class="QPushButton" name="viewDetailButton">
+          <property name="text">
+           <string>Ver detalle</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <layout class="QHBoxLayout" name="actionsLayout">
+          <item>
+           <widget class="QPushButton" name="editButton">
+            <property name="text">
+             <string>Editar</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QPushButton" name="moreButton">
+            <property name="text">
+             <string>Más  ▾</string>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </item>
+       </layout>
+      </item>
+     </layout>
+    </item>
+    <item>
+     <layout class="QHBoxLayout" name="footerLayout">
+      <property name="leftMargin">
+       <number>24</number>
+      </property>
+      <property name="topMargin">
+       <number>12</number>
+      </property>
+      <property name="bottomMargin">
+       <number>12</number>
+      </property>
+      <item>
+       <widget class="QLabel" name="visibleCount">
+        <property name="font">
+         <font>
+          <bold>true</bold>
+         </font>
+        </property>
+        <property name="text">
+         <string>3 incidencias visibles</string>
+        </property>
+       </widget>
+      </item>
+     </layout>
+    </item>
+   </layout>
   </widget>
-  <resources />
-  <connections />
+  <widget class="QStatusBar" name="statusbar"/>
+ </widget>
+ <resources/>
+ <connections/>
 </ui>
