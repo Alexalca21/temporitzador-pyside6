@@ -24,7 +24,7 @@
     "status": "tancada",
     "assignee": "equip-dades",
     "created_at": "2026-08-07T08:10:00+00:00",
-    "updated_at": "2026-11-23T14:29:24+00:00",
+    "updated_at": "2026-12-08T15:51:10+00:00",
     "due_date": "2026-12-12",
     "tags": [
       "taula",
@@ -38,9 +38,9 @@
     "category": "usabilitat",
     "priority": "baixa",
     "status": "tancada",
-    "assignee": "abc",
+    "assignee": "YO",
     "created_at": "2026-08-07T08:20:00+00:00",
-    "updated_at": "2026-11-23T14:30:16+00:00",
+    "updated_at": "2026-12-08T17:02:38+00:00",
     "due_date": "2026-10-10",
     "tags": [
       "dialog",

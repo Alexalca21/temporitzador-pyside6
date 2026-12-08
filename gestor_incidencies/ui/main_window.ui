@@ -6,8 +6,8 @@
    <rect>
     <x>0</x>
     <y>0</y>
-    <width>1200</width>
-    <height>830</height>
+    <width>784</width>
+    <height>598</height>
    </rect>
   </property>
   <property name="windowTitle">
@@ -41,7 +41,7 @@
       <item>
        <widget class="QLabel" name="appTitle">
         <property name="text">
-         <string>G E S T O R   D E   I N C I D E N C I A S</string>
+         <string>GESTOR DE INCIDENCIAS</string>
         </property>
        </widget>
       </item>
@@ -216,98 +216,17 @@
          </widget>
         </item>
         <item>
-         <widget class="QTableWidget" name="incidentTable">
-          <property name="editTriggers">
-           <set>QAbstractItemView::EditTrigger::NoEditTriggers</set>
-          </property>
-          <property name="alternatingRowColors">
-           <bool>true</bool>
-          </property>
-          <property name="selectionBehavior">
-           <enum>QAbstractItemView::SelectionBehavior::SelectRows</enum>
-          </property>
-          <property name="rowCount">
-           <number>3</number>
-          </property>
-          <property name="columnCount">
-           <number>3</number>
-          </property>
-          <row>
-           <property name="text">
-            <string/>
-           </property>
-          </row>
-          <row>
-           <property name="text">
-            <string/>
-           </property>
-          </row>
-          <row>
-           <property name="text">
-            <string/>
-           </property>
-          </row>
-          <column>
-           <property name="text">
-            <string>ID</string>
-           </property>
-          </column>
-          <column>
-           <property name="text">
-            <string>TÍTULO</string>
-           </property>
-          </column>
-          <column>
-           <property name="text">
-            <string>ESTADO</string>
-           </property>
-          </column>
-          <item row="0" column="0">
-           <property name="text">
-            <string>INC-0001</string>
-           </property>
-          </item>
-          <item row="0" column="1">
-           <property name="text">
-            <string>Error al iniciar sesión</string>
-           </property>
-          </item>
-          <item row="0" column="2">
-           <property name="text">
-            <string>* Abierta</string>
-           </property>
-          </item>
-          <item row="1" column="0">
-           <property name="text">
-            <string>INC-0002</string>
-           </property>
-          </item>
-          <item row="1" column="1">
-           <property name="text">
-            <string>La tabla no conserva el filtro</string>
-           </property>
-          </item>
-          <item row="1" column="2">
-           <property name="text">
-            <string>*  En curso</string>
-           </property>
-          </item>
-          <item row="2" column="0">
-           <property name="text">
-            <string>INC-0003</string>
-           </property>
-          </item>
-          <item row="2" column="1">
-           <property name="text">
-            <string>Falta confirmación al eliminar</string>
-           </property>
-          </item>
-          <item row="2" column="2">
-           <property name="text">
-            <string>* Cerrada</string>
-           </property>
-          </item>
-         </widget>
+         <widget class="QTableView" name="incidentTable">
+            <property name="editTriggers">
+                <set>QAbstractItemView::EditTrigger::NoEditTriggers</set>
+             </property>
+            <property name="alternatingRowColors">
+                 <bool>true</bool>
+            </property>
+            <property name="selectionBehavior">
+                 <enum>QAbstractItemView::SelectionBehavior::SelectRows</enum>
+            </property>
+        </widget>
         </item>
        </layout>
       </item>

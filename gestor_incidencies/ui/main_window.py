@@ -1,12 +1,14 @@
 from __future__ import annotations
 
 from PySide6.QtCore import Qt
+from .ui_main_window import Ui_MainWindow
 from PySide6.QtWidgets import (
     QComboBox,
     QHBoxLayout,
     QLabel,
     QLineEdit,
     QMainWindow,
+    QMenu,
     QMessageBox,
     QPlainTextEdit,
     QPushButton,
@@ -28,17 +30,44 @@ class MainWindow(QMainWindow):
     def __init__(self, service: IncidentService) -> None:
         super().__init__()
         self.service = service
-        self.model = IncidentTableModel()
-        self.table = QTableView()
-        self.detail = QPlainTextEdit()
-        self.search_edit = QLineEdit()
-        self.status_filter = QComboBox()
-        self.priority_filter = QComboBox()
-        self.detail_badge = BadgeEstatIncidencia()
 
-        self.setWindowTitle("Gestor d'incidencies")
-        self._build_toolbar()
-        self._build_body()
+        self.ui = Ui_MainWindow()
+        self.ui.setupUi(self)
+        self.ui.viewDetailButton.clicked.connect(self.show_selected_detail)
+        self.ui.viewDetailButton.clicked.connect(self.show_selected_detail)
+        
+        self.model = IncidentTableModel()
+        self.table = self.ui.incidentTable
+        self.table.setModel(self.model)
+        self.table.setSelectionBehavior(QTableView.SelectRows)
+        self.table.setSelectionMode(QTableView.SingleSelection)
+        self.table.horizontalHeader().setStretchLastSection(True)
+        self.more_menu = QMenu(self)
+        close_action = self.more_menu.addAction("Cerrar incidencia")
+        close_action.triggered.connect(self.close_selected)
+        delete_action = self.more_menu.addAction("Eliminar incidencia")
+        delete_action.triggered.connect(self.delete_selected)
+        self.ui.moreButton.setMenu(self.more_menu)
+        
+        self.search_edit = self.ui.searchEdit
+        self.status_filter = self.ui.statusCombo
+        self.priority_filter = self.ui.priorityCombo
+
+        self.status_filter.clear()
+        self.status_filter.addItem("Todos los estados", None)
+        for status in Status:
+            self.status_filter.addItem(status.value, status)
+
+        self.priority_filter.clear()
+        self.priority_filter.addItem("Todas las prioridades", None)
+        for priority in Priority:
+            self.priority_filter.addItem(priority.value, priority)
+
+        self.ui.refreshButton.clicked.connect(self.refresh)
+        self.ui.newIncidentButton.clicked.connect(self.create_incident)
+        self.ui.editButton.clicked.connect(self.edit_selected)
+        self.ui.clearButton.clicked.connect(self.clear_filters)
+        
         self._connect_signals()
         self.refresh()
 
@@ -197,27 +226,61 @@ class MainWindow(QMainWindow):
             return
         self.service.delete_incident(incident.id)
         self.refresh()
+    def show_selected_detail(self) -> None:
+        incident = self.selected_incident()
+        if incident is None:
+            QMessageBox.information(
+                self, "Ver detalle", "Selecciona una incidencia."
+            )
+        return
 
+        details = (
+            f"ID: {incident.id}\n"
+            f"Título: {incident.title}\n"
+            f"Estado: {incident.status.value}\n"
+            f"Prioridad: {incident.priority.value}\n"
+            f"Categoría: {incident.category}\n"
+            f"Responsable: {incident.assignee or '-'}\n"
+            f"Vencimiento: {incident.due_date or 'Sin vencimiento'}\n"
+            f"Etiquetas: {', '.join(incident.tags) or '-'}\n\n"
+            f"{incident.description}"
+        )
+        QMessageBox.information(self, f"Incidencia {incident.id}", details)
+    
+    def show_selected_detail(self) -> None:
+        incident = self.selected_incident()
+        if incident is None:
+            QMessageBox.information(
+                self, "Ver detalle", "Selecciona una incidencia."
+            )
+            return
+
+        details = (
+            f"ID: {incident.id}\n"
+            f"Título: {incident.title}\n"
+            f"Estado: {incident.status.value}\n"
+            f"Prioridad: {incident.priority.value}\n"
+            f"Categoría: {incident.category}\n"
+            f"Responsable: {incident.assignee or '-'}\n"
+            f"Vencimiento: {incident.due_date or 'Sin vencimiento'}\n"
+            f"Etiquetas: {', '.join(incident.tags) or '-'}\n\n"
+            f"{incident.description}"
+        )
+        QMessageBox.information(self, f"Incidencia {incident.id}", details)
+    
     def update_detail(self) -> None:
         incident = self.selected_incident()
+
         if not incident:
-            self.detail_badge.hide()
-            self.detail.setPlainText("")
+            self.ui.incidentId.setText("")
+            self.ui.incidentTitle.setText("")
+            self.ui.incidentDescription.setText("")
+            self.ui.detailStatus.setText("")
+            self.ui.detailPriority.setText("")
             return
-        self.detail_badge.set_estat(incident.status)
-        self.detail_badge.show()
-        self.detail.setPlainText(
-            "\n".join(
-                [
-                    f"{incident.id} - {incident.title}",
-                    f"Estat: {incident.status.value}",
-                    f"Prioritat: {incident.priority.value}",
-                    f"Categoria: {incident.category}",
-                    f"Responsable: {incident.assignee or '-'}",
-                    f"Venciment: {incident.due_date or '-'}",
-                    f"Etiquetes: {', '.join(incident.tags) or '-'}",
-                    "",
-                    incident.description,
-                ]
-            )
-        )
+
+        self.ui.incidentId.setText(incident.id)
+        self.ui.incidentTitle.setText(incident.title)
+        self.ui.incidentDescription.setText(incident.description)
+        self.ui.detailStatus.setText(incident.status.value)
+        self.ui.detailPriority.setText(incident.priority.value)
