@@ -1,75 +1,88 @@
-# Gestor d'incidencies
+## Gestor de incidencias
+## Proyecto base del modulo 0488 - Desarrollo de interfaces.
 
-Projecte base del modul `0488 - Desenvolupament d'interficies`.
+Aplicacion de escritorio en Python y PySide6 para gestionar incidencias: creacion, edicion, busqueda, filtros, cambio de estado y persistencia local en JSON.
+Funcionalidades
 
-Aquest projecte defineix una aplicacio d'escriptori en Python amb PySide6 per gestionar incidencies: alta, edicio, cerca, filtres, canvi d'estat i persistencia local en JSON. La intencio docent es tenir una base comuna, completa i ampliable per tots els RA del curs.
+  - Listado de incidencias en una tabla.
+  - Creacion de incidencias mediante un formulario.
+  - Edicion de incidencias con sus datos cargados en el formulario.
+  - Busqueda por texto y filtros por estado y prioridad.
+  - Limpieza de filtros y actualizacion del listado.
+  - Cierre y eliminacion de incidencias desde el menu Mas. La eliminacion pide confirmacion.
+  - Panel de resumen de la incidencia seleccionada.
+  - Persistencia local en JSON.
+  - Componente visual reutilizable BadgeEstatIncidencia.
 
-## Funcionalitats
+## Cambios realizados y trabajo en grupo.
 
-- Llistat d'incidencies en taula.
-- Alta i edicio amb validacio basica.
-- Cerca per text, estat i prioritat.
-- Canvi rapid d'estat a `tancada`.
-- Eliminacio amb confirmacio.
-- Panell de detall de la incidencia seleccionada.
-- Component visual reutilitzable `BadgeEstatIncidencia` per mostrar estats d'incidencia.
-- Persistencia local en `gestor_incidencies/data/incidents.json`.
-- Dades inicials en `gestor_incidencies/resources/incidents_seed.json`.
-- Proves unitarias de domini, repositori i servei sense dependencia de GUI.
-- Proves GUI del component visual amb `pytest-qt`.
+Hemos descargado los .ui que nos paso el profesor y los cambiamos por los disenos propios que habiamos preparado en la primera actividad.
+El trabajo lo repartimos entre los tres: Alex se encargo del desarrollo de la ventana principal, Juan se encargue del desarrollo de la ventana de incidencia y Zuhair se encargo de unir las ventanas con el resto del programa para que funcionaran correctamente.
+
+Despues conectamos los disenos con la logica del gestor. Al crear una incidencia se abre el formulario vacio y, al editarla, aparecen sus datos. Tambien conectamos los controles de la ventana principal con las acciones correspondientes.
+
+## Ventanas de la aplicacion
+
+- gestor_incidencies/ui/main_window.ui: diseno de la ventana principal.
+- gestor_incidencies/ui/incident_dialog.ui: diseno del formulario de incidencia.
+- gestor_incidencies/ui/ui_main_window.py y gestor_incidencies/ui/ui_incident_dialog.py (son diseños que se generan apartir de los .ui)
+
+Si se modifica un archivo .ui, hay que volver a generar su archivo Python con pyside6-uic.
+
+## Persistencia y datos
+
+- Datos de trabajo: gestor_incidencies/data/incidents.json.
+- Datos iniciales: gestor_incidencies/resources/incidents_seed.json.
 
 ## Pila tecnica
 
-- Python 3.10
-- PySide6
-- JSON local com a persistencia minima
-- `unittest` per proves de la part no visual
-- `pytest` i `pytest-qt` per proves GUI de components
+- Python 3.
+- PySide6 para la interfaz grafica.
+- JSON para la persistencia local.
+- unittest, pytest y pytest-qt para las pruebas incluidas en el proyecto.
 
-## Posada en marxa
+## Puesta en marcha
 
-```powershell
+Ejecutar desde la carpeta raiz del proyecto:
+
 python -m venv .venv
-.\.venv\Scripts\activate
-python -m pip install -r requirements.txt
-cd gestor_incidencies
-python main.py
-```
+Set-ExecutionPolicy -Scope Process -ExecutionPolicy RemoteSigned
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r .\gestor_incidencies\requirements.txt
+python -m gestor_incidencies.main
 
-## Proves
+## Regenerar las interfaces
+Despues de modificar un archivo .ui, ejecutar desde la carpeta raiz con el entorno virtual activado:
 
-```powershell
-cd gestor_incidencies
-python -m unittest discover -s tests -t ..
-$env:QT_QPA_PLATFORM='offscreen'; python -m pytest tests/test_badge_estat_incidencia.py -q -p no:cacheprovider
-```c
+pyside6-uic .\gestor_incidencies\ui\main_window.ui -o .\gestor_incidencies\ui\ui_main_window.py
+pyside6-uic .\gestor_incidencies\ui\incident_dialog.ui -o .\gestor_incidencies\ui\ui_incident_dialog.py
 
-## Component RA3
+## Pruebas
 
-El projecte inclou una base executable per RA3:
+Para ejecutar las pruebas de la parte no visual:
+python -m unittest discover -s .\gestor_incidencies\tests -t .
 
-```text
-gestor_incidencies/ui/components/
-  badge_estat_incidencia.py
-gestor_incidencies/tests/
-  test_badge_estat_incidencia.py
-```
+Para ejecutar la prueba del componente visual en modo sin pantalla:
 
-`BadgeEstatIncidencia` es un component PySide6 petit i reutilitzable. Mostra l'estat d'una incidencia, te estat per defecte, exposa `get_estat()` i `set_estat()`, actualitza el text i estil visual, i emet senyals quan canvia l'estat o quan l'usuari hi fa clic.
+$env:QT_QPA_PLATFORM='offscreen'
+python -m pytest .\gestor_incidencies\tests\test_badge_estat_incidencia.py -q -p no:cacheprovider
 
-## Relacio amb els RA
+## Componente RA3
 
-| RA | Us inicial del projecte |
-| --- | --- |
-| RA1 | Analisi de components, estructura de finestres, widgets, esdeveniments i projecte PySide6. |
-| RA2 | Possible ampliacio amb captura multimedia o reconeixement com a funcionalitat complementaria, sense fer-la obligatoria. |
-| RA3 | Component visual `BadgeEstatIncidencia`, API minima, senyals i proves GUI amb `pytest-qt`. |
-| RA4 | Prototip navegable previ en Figma i revisio d'usabilitat sobre el flux d'incidencies. |
-| RA5 | Exportacio d'informes amb Jupyter, pandas i matplotlib a partir del JSON d'incidencies. |
-| RA6 | Documentacio tecnica i publicacio amb MkDocs Material. |
-| RA7 | Empaquetat amb PyInstaller. |
-| RA8 | Revisio de qualitat, accessibilitat, proves, manteniment i GitHub. |
+El proyecto incluye el componente reutilizable BadgeEstatIncidencia en gestor_incidencies/ui/components/. Muestra el estado de una incidencia y permite consultarlo y actualizarlo mediante get_estat() y set_estat(). El componente tambien dispone de pruebas GUI con pytest-qt.
 
-## Notes d'autoria
+## Relacion con los RA
 
-El codi es propi del curs. Les aplicacions reals conegudes nomes s'utilitzen com a exemples d'analisi conceptual d'interficie i experiencia d'usuari.
+RA	Uso del proyecto
+RA1	Construccion de la interfaz con PySide6, widgets y conexion de eventos.
+RA2	Posibles ampliaciones con funciones complementarias.
+RA3	Componente visual reutilizable BadgeEstatIncidencia y pruebas GUI.
+RA4	Adaptacion de los disenos de la primera actividad a las ventanas funcionales del gestor.
+RA5	Posible exportacion de informes a partir de los datos guardados en JSON.
+RA6	Documentacion tecnica del proyecto.
+RA7	Posible empaquetado de la aplicacion con PyInstaller.
+RA8	Revision del funcionamiento, pruebas, mantenimiento y uso de GitHub.
+
+## Autoria
+
+El proyecto se realizo en grupo. Alex desarrollo la ventana principal, yo desarrolle la ventana de incidencia y Zuhair se encargo de integrar las ventanas con el resto del programa.
